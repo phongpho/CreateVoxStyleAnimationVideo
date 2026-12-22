@@ -10,11 +10,12 @@ Bộ quy chuẩn hình ảnh và chuyển động cá nhân hóa cho project `Cr
 
 1. **Một nền giấy duy nhất xuyên suốt toàn bộ video**: `parchment` (`#E8D9B5`, `public/textures/parchment.jpg`). Không đổi qua lại giữa nền gỗ / giấy trắng / giấy cổ giữa các cảnh. Các thẻ hồ sơ hoặc thư mục kraft (`#D6BE90`) chỉ được đặt như **tờ giấy rời nằm trên** nền giấy chính.
 2. **Không gắn chân trang mặt đường (`TornPaperGround`) làm footer mặc định**: chỉ dùng khi cảnh thực sự có xe cộ hoặc nhân vật đứng/di chuyển trên mặt đường.
-3. **Chuyển động mảnh ghép từng lớp kiểu Vox (Piece-by-Piece Collage)**:
-   - Không đổ 1 khung tĩnh rồi ngồi chờ. Mỗi cụm hình tách rõ thành các lớp rời: đốm vàng xé giấy → ảnh chính viền sticker trắng → đạo cụ phụ → nét khoanh tròn/mũi tên đỏ → nhãn highlight.
+3. **Chuyển động xé giấy & mảnh ghép thật kiểu Vox (Cấm thẻ UI web)**:
+   - Không xếp 3 hộp chữ nhật bo góc có `border-left` giống slide/web. Dùng `<TornPaperSheet>`, `<NewspaperClipping>` và **bố cục bất đối xứng** (cột so sánh xé giấy, bậc thang chéo, clipping quanh đường thời gian).
+   - Mọi ảnh/khối chính xuất hiện bằng hiệu ứng xé giấy **`<PaperRipReveal>`** (lộ dần qua mép răng cưa viền trắng `#FAF7F0`), chuyển cảnh bằng **`paperTearTransition`**, kèm camera 2.5D lia nhẹ **`<VoxCameraStage>`**.
    - Áp chuyển động giật bậc stop-motion (`posterizeFrame` ~`10 fps`) khi giấy bật/mở phẳng lên nền.
    - **Không để màn hình trống đầu cảnh**: trong `0–6 frame` đầu mỗi cảnh phải có ngay tiêu đề và hình chủ đạo.
-4. **Âm thanh xào xoạt giấy (Paper Foley SFX)**: Mọi nhịp giấy xuất hiện, ảnh bật lên, nhãn dán hoặc chuyển cảnh đều ghép tiếng xào xoạt/gấp giấy (`paper-rustle-1..3.wav`, `paper-crinkle.wav`, `paper-slap.wav`, `marker-scribble.wav`).
+4. **Âm thanh xé & xào xoạt giấy (Paper Foley SFX)**: Mọi nhịp xé giấy, ảnh bật lên, nhãn dán hoặc chuyển cảnh đều ghép tiếng thật (`paper-rip.wav`, `paper-rustle-1..3.wav`, `paper-crinkle.wav`, `paper-slap.wav`, `marker-scribble.wav`).
 
 ## Danh mục tài liệu
 

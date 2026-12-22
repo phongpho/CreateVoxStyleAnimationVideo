@@ -1,0 +1,43 @@
+{
+  "slug": "01-khoa-cu-leu-chong",
+  "title": "844 năm Lều chõng khoa cử (1075–1919)",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+5%",
+  "fps": 30,
+  "transitionFrames": 12,
+  "leadInFrames": 6,
+  "tailFrames": 18,
+  "finalTailFrames": 30,
+  "scenes": [
+    {
+      "id": "scene1",
+      "filename": "scene1_hook.mp3",
+      "text": "Bạn nghĩ thi đại học bây giờ đã gắt? Năm 1897, 10.000 sĩ tử đi thi, nhưng chỉ lấy đúng 80 người."
+    },
+    {
+      "id": "scene2",
+      "filename": "scene2_timeline.mp3",
+      "text": "Đó là khoa cử phong kiến Việt Nam, kéo dài suốt 844 năm, từ 1075 thời Lý đến khoa thi cuối cùng năm 1919."
+    },
+    {
+      "id": "scene3",
+      "filename": "scene3_leu_chong.mp3",
+      "text": "Mỗi thí sinh phải tự vác lều tre, chõng ngồi và cơm nắm vào trường thi kín, vượt qua ba cửa ải: thi Hương, thi Hội, rồi thi Đình."
+    },
+    {
+      "id": "scene4",
+      "filename": "scene4_chong_gian_lan.mp3",
+      "text": "Luật trường thi cực gắt: chỉ mặc áo đơn chống giấu phao, bài nộp bị rọc phách che tên. Ai mang tài liệu sẽ bị đóng gông một tháng, phạt 100 trượng và cấm thi vĩnh viễn."
+    },
+    {
+      "id": "scene5",
+      "filename": "scene5_stats.mp3",
+      "text": "Khắc nghiệt tới mức gần chín thế kỷ, qua 185 khoa đại khoa, cả nước chỉ có 2.898 vị đại khoa, và vỏn vẹn 46 Trạng nguyên."
+    },
+    {
+      "id": "scene6",
+      "filename": "scene6_bia_van_mieu.mp3",
+      "text": "Đổi lại, người đỗ được Vinh quy bái tổ và khắc tên lên 82 Bia Tiến sĩ Văn Miếu, nơi lưu câu nói bất hủ: Hiền tài là nguyên khí quốc gia."
+    }
+  ]
+}

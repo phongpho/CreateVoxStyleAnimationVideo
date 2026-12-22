@@ -11,9 +11,9 @@ type PaperCanvasProps = {
 };
 
 const TEXTURE_MAP: Record<PaperSurface, string> = {
-  light: 'textures/paper-light.jpg',
-  wood: 'textures/wood-dark.jpg',
-  parchment: 'textures/parchment.jpg',
+  light: 'shared/textures/paper-light.jpg',
+  wood: 'shared/textures/wood-dark.jpg',
+  parchment: 'shared/textures/parchment.jpg',
 };
 
 const BG_MAP: Record<PaperSurface, string> = {

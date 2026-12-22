@@ -1,7 +1,7 @@
 import './index.css';
 import { Composition, Folder } from 'remotion';
-import { KhoaCuVideo } from './videos/khoa-cu/KhoaCuVideo';
-import { TIMINGS } from './videos/khoa-cu/timings';
+import { KhoaCuVideo } from './projects/01-khoa-cu-leu-chong/KhoaCuVideo';
+import { TIMINGS } from './projects/01-khoa-cu-leu-chong/timings';
 
 export const RemotionRoot: React.FC = () => {
   return (

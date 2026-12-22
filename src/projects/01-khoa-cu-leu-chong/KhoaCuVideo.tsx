@@ -1,9 +1,8 @@
 import React from 'react';
 import { Audio } from '@remotion/media';
 import { linearTiming, TransitionSeries } from '@remotion/transitions';
-import { slide } from '@remotion/transitions/slide';
 import { AbsoluteFill, staticFile } from 'remotion';
-import { TikTokCaptions } from '../../components';
+import { paperTearTransition, TikTokCaptions } from '../../components';
 import { FONTS } from '../../style/fonts';
 import { Scene1Hook } from './Scene1Hook';
 import { Scene2Timeline } from './Scene2Timeline';
@@ -14,6 +13,7 @@ import { Scene6BiaTienSi } from './Scene6BiaTienSi';
 import { TIMINGS } from './timings';
 
 const TRANSITION = linearTiming({ durationInFrames: TIMINGS.transitionFrames });
+const RIP_SFX = 'shared/sfx/paper-rip.wav';
 
 export const KhoaCuVideo: React.FC = () => {
   const [s1, s2, s3, s4, s5, s6] = TIMINGS.scenes;
@@ -34,7 +34,7 @@ export const KhoaCuVideo: React.FC = () => {
         </TransitionSeries.Sequence>
 
         <TransitionSeries.Transition
-          presentation={slide({ direction: 'from-right' })}
+          presentation={paperTearTransition({ direction: 'from-right' })}
           timing={TRANSITION}
         />
 
@@ -43,7 +43,7 @@ export const KhoaCuVideo: React.FC = () => {
           durationInFrames={s2.durationInFrames}
         >
           <Scene2Timeline durationInFrames={s2.durationInFrames} />
-          <Audio src={staticFile('sfx/page-turn.wav')} from={0} volume={0.26} />
+          <Audio src={staticFile(RIP_SFX)} from={0} volume={0.3} />
           <Audio
             src={staticFile(s2.audioFile)}
             from={s2.leadInFrames}
@@ -52,7 +52,7 @@ export const KhoaCuVideo: React.FC = () => {
         </TransitionSeries.Sequence>
 
         <TransitionSeries.Transition
-          presentation={slide({ direction: 'from-bottom' })}
+          presentation={paperTearTransition({ direction: 'from-bottom' })}
           timing={TRANSITION}
         />
 
@@ -61,7 +61,7 @@ export const KhoaCuVideo: React.FC = () => {
           durationInFrames={s3.durationInFrames}
         >
           <Scene3LeuChong durationInFrames={s3.durationInFrames} />
-          <Audio src={staticFile('sfx/page-turn.wav')} from={0} volume={0.26} />
+          <Audio src={staticFile(RIP_SFX)} from={0} volume={0.3} />
           <Audio
             src={staticFile(s3.audioFile)}
             from={s3.leadInFrames}
@@ -70,7 +70,7 @@ export const KhoaCuVideo: React.FC = () => {
         </TransitionSeries.Sequence>
 
         <TransitionSeries.Transition
-          presentation={slide({ direction: 'from-left' })}
+          presentation={paperTearTransition({ direction: 'from-left' })}
           timing={TRANSITION}
         />
 
@@ -79,7 +79,7 @@ export const KhoaCuVideo: React.FC = () => {
           durationInFrames={s4.durationInFrames}
         >
           <Scene4ChongGianLan durationInFrames={s4.durationInFrames} />
-          <Audio src={staticFile('sfx/page-turn.wav')} from={0} volume={0.26} />
+          <Audio src={staticFile(RIP_SFX)} from={0} volume={0.3} />
           <Audio
             src={staticFile(s4.audioFile)}
             from={s4.leadInFrames}
@@ -88,7 +88,7 @@ export const KhoaCuVideo: React.FC = () => {
         </TransitionSeries.Sequence>
 
         <TransitionSeries.Transition
-          presentation={slide({ direction: 'from-right' })}
+          presentation={paperTearTransition({ direction: 'from-right' })}
           timing={TRANSITION}
         />
 
@@ -97,7 +97,7 @@ export const KhoaCuVideo: React.FC = () => {
           durationInFrames={s5.durationInFrames}
         >
           <Scene5StatsVox durationInFrames={s5.durationInFrames} />
-          <Audio src={staticFile('sfx/page-turn.wav')} from={0} volume={0.26} />
+          <Audio src={staticFile(RIP_SFX)} from={0} volume={0.3} />
           <Audio
             src={staticFile(s5.audioFile)}
             from={s5.leadInFrames}
@@ -106,7 +106,7 @@ export const KhoaCuVideo: React.FC = () => {
         </TransitionSeries.Sequence>
 
         <TransitionSeries.Transition
-          presentation={slide({ direction: 'from-bottom' })}
+          presentation={paperTearTransition({ direction: 'from-bottom' })}
           timing={TRANSITION}
         />
 
@@ -115,7 +115,7 @@ export const KhoaCuVideo: React.FC = () => {
           durationInFrames={s6.durationInFrames}
         >
           <Scene6BiaTienSi durationInFrames={s6.durationInFrames} />
-          <Audio src={staticFile('sfx/page-turn.wav')} from={0} volume={0.26} />
+          <Audio src={staticFile(RIP_SFX)} from={0} volume={0.3} />
           <Audio
             src={staticFile(s6.audioFile)}
             from={s6.leadInFrames}

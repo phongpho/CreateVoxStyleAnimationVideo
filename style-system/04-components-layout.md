@@ -5,6 +5,11 @@
 | Component | Công dụng |
 |---|---|
 | `<PaperCanvas variant="parchment" />` | Nền giấy cổ thống nhất xuyên suốt toàn bộ video (tùy chọn `light`/`wood` chỉ dùng khi người dùng yêu cầu riêng) |
+| `<VoxCameraStage>` + `<ParallaxLayer>` | Chuyển động camera 2.5D liên tục (zoom/pan nhẹ) + chiều sâu nhiều lớp giữa hậu cảnh/tiền cảnh |
+| `<PaperRipReveal />` | **Hiệu ứng xé giấy đặc trưng Vox**: lộ dần qua mép răng cưa có viền xớ giấy trắng `#FAF7F0` chạy bậc `10 fps` |
+| `<TornPaperSheet />` | Mảnh giấy rách 4 cạnh thật (có lớp viền trắng xé + tùy chọn băng dính góc) — thay thế hẳn hộp chữ nhật bo góc web |
+| `<NewspaperClipping />` | Mảnh báo / tư liệu cắt rách dùng chung cho mọi chủ đề (masthead, tiêu đề đậm, nội dung ngắn) |
+| `<PaperTearTransition />` | Chuyển cảnh xé toạc sang trang mới dọc mép răng cưa trắng (dùng trong `<TransitionSeries>`) |
 | `<VoxCutout />` | Ảnh PNG trong suốt bọc **viền sticker giấy trắng (`0px` blur)**, vào khung theo stop-motion `10 fps` + rung nhẹ |
 | `<VoxAccentBlob />` | Đốm tròn giấy xé vàng (`#EAB308`) kèm tia sunburst gạch tay phía sau vật thể chính |
 | `<VoxAnnotation />` | Nét bút dạ đỏ vẽ dần bằng `strokeDashoffset`: `circle` (khoanh tròn), `arrow` (mũi tên cong), `dashed-underline` (gạch chân đứt đoạn) |
