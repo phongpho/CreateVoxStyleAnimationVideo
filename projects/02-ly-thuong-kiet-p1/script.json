@@ -1,0 +1,48 @@
+{
+  "slug": "02-ly-thuong-kiet-p1",
+  "title": "Thái úy Lý Thường Kiệt (Phần 1)",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+5%",
+  "fps": 30,
+  "transitionFrames": 12,
+  "leadInFrames": 6,
+  "tailFrames": 18,
+  "finalTailFrames": 30,
+  "scenes": [
+    {
+      "id": "scene1",
+      "filename": "scene1_hook.mp3",
+      "text": "85 tuổi, bạn nghĩ mình sẽ làm gì? Lý Thường Kiệt vẫn cầm quân ra trận. Và trước đó, ông còn dám đem quân đánh sang đất nhà Tống. Nhưng ít ai ngờ, con đường của ông lại bắt đầu từ thân phận hoạn quan."
+    },
+    {
+      "id": "scene2",
+      "filename": "scene2_ngo_tuan_1041.mp3",
+      "text": "Ông tên thật là Ngô Tuấn, sinh năm 1019 tại Thăng Long, con nhà võ quan. Ở tuổi 22, sử cũ chép ông tự tịnh thân, vào cung hầu vua Lý Thái Tông. Từ chức Hoàng môn chi hậu, ông dần nắm trọng trách và được ban quốc tính họ Lý."
+    },
+    {
+      "id": "scene3",
+      "filename": "scene3_binh_chiem_1069.mp3",
+      "text": "Nhưng Lý Thường Kiệt không chỉ ở chốn nội cung. Sang triều Lý Thánh Tông, ông cầm quân tiên phong đánh Chiêm Thành năm 1069. Ông bắt sống vua Chế Củ. Để chuộc mạng, Chế Củ dâng ba châu Địa Lý, Ma Linh và Bố Chính."
+    },
+    {
+      "id": "scene4",
+      "filename": "scene4_thanh_hoa_19nam.mp3",
+      "text": "Khoan đã, gọi ông là võ tướng thôi chưa đủ. Ông có 19 năm trấn thủ Thanh Hóa, từ 1082 đến 1101. Ông chăm lo nghề nông, giữ yên dân sinh và dựng chùa Linh Xứng. Công đức ông khắc trên văn bia năm 1126, nay là Bảo vật Quốc gia."
+    },
+    {
+      "id": "scene5",
+      "filename": "scene5_tuoi_85_ra_tran.mp3",
+      "text": "Chưa hết, đến cuối đời ông vẫn ra trận. Năm 1103, tuổi 84, ông dẹp loạn Lý Giác ở Diễn Châu. Một năm sau, tuổi 85, ông đánh thắng Chiêm Thành, giữ trọn ba châu phía Nam. Năm 1105, ông mất ở tuổi 86, được truy tặng Việt quốc công."
+    },
+    {
+      "id": "scene6",
+      "filename": "scene6_ban_le_1072.mp3",
+      "text": "Cả đời ông phò tá trọn ba triều vua Lý. Nhưng thử thách lớn nhất đến dưới triều vua thứ ba. Năm 1072, vua Lý Nhân Tông lên ngôi khi mới 6 tuổi. Đúng lúc ấy, nhà Tống ráo riết chuẩn bị xâm lược Đại Việt."
+    },
+    {
+      "id": "scene7",
+      "filename": "scene7_cau_noi_p2.mp3",
+      "text": "Trước sức ép đó, Lý Thường Kiệt không ngồi chờ giặc. Ông tập kích phủ đầu sang đất Tống, rồi phòng ngự và phản công trên sông Như Nguyệt. Nước cờ đó diễn ra thế nào để giữ vững độc lập cho Đại Việt? Hẹn bạn ở Phần 2."
+    }
+  ]
+}

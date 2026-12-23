@@ -1,36 +1,37 @@
-import { loadFont as loadBeVietnamPro } from '@remotion/google-fonts/BeVietnamPro';
-import { loadFont as loadIBMPlexMono } from '@remotion/google-fonts/IBMPlexMono';
-import { loadFont as loadOswald } from '@remotion/google-fonts/Oswald';
-import { loadFont as loadPlayfairDisplay } from '@remotion/google-fonts/PlayfairDisplay';
+import { continueRender, delayRender, staticFile } from 'remotion';
+import { LOCAL_FONT_FACES } from './localFontsManifest';
 
-const oswald = loadOswald('normal', {
-  weights: ['600', '700'],
-  subsets: ['latin', 'vietnamese'],
-});
+let started = false;
 
-const playfairNormal = loadPlayfairDisplay('normal', {
-  weights: ['700', '800'],
-  subsets: ['latin', 'vietnamese'],
-});
+const loadLocalFontsOnce = () => {
+  if (started || typeof window === 'undefined' || typeof FontFace === 'undefined') {
+    return;
+  }
+  started = true;
+  const handle = delayRender('Loading local bundled fonts');
+  Promise.all(
+    LOCAL_FONT_FACES.map(async (entry) => {
+      const face = new FontFace(entry.family, `url("${staticFile(entry.file)}") format("woff2")`, {
+        style: entry.style,
+        weight: entry.weight,
+        unicodeRange: entry.unicodeRange || undefined,
+      });
+      const loaded = await face.load();
+      document.fonts.add(loaded);
+    })
+  )
+    .then(() => continueRender(handle))
+    .catch((err) => {
+      console.error('Local font load failed:', err);
+      continueRender(handle);
+    });
+};
 
-loadPlayfairDisplay('italic', {
-  weights: ['700', '800'],
-  subsets: ['latin', 'vietnamese'],
-});
-
-const ibmPlexMono = loadIBMPlexMono('normal', {
-  weights: ['400', '600', '700'],
-  subsets: ['latin', 'vietnamese'],
-});
-
-const beVietnamPro = loadBeVietnamPro('normal', {
-  weights: ['500', '700', '800'],
-  subsets: ['latin', 'vietnamese'],
-});
+loadLocalFontsOnce();
 
 export const FONTS = {
-  display: oswald.fontFamily,
-  serif: playfairNormal.fontFamily,
-  mono: ibmPlexMono.fontFamily,
-  ui: beVietnamPro.fontFamily,
+  display: "'Oswald', sans-serif",
+  serif: "'Playfair Display', serif",
+  mono: "'IBM Plex Mono', monospace",
+  ui: "'Be Vietnam Pro', sans-serif",
 } as const;

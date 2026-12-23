@@ -43,8 +43,22 @@ def stitch_sheet(image_paths: list[Path], out_path: Path) -> None:
         stack_in = "".join(f"[row{r}]" for r in range(rows))
         filter_str = ";".join(row_exprs) + f";{stack_in}vstack=inputs={rows}[out]"
     else:
-        # Fallback simple horizontal strip
-        filter_str = f"hstack=inputs={n}[out]"
+        from PIL import Image
+
+        cols = 4 if n in (4, 7, 8) else min(3, n)
+        rows = math.ceil(n / cols)
+        imgs = [Image.open(p).convert("RGB") for p in image_paths]
+        cell_w = max(im.width for im in imgs)
+        cell_h = max(im.height for im in imgs)
+        canvas = Image.new("RGB", (cols * cell_w, rows * cell_h), (24, 21, 18))
+        for idx, im in enumerate(imgs):
+            r, c = divmod(idx, cols)
+            x = c * cell_w + (cell_w - im.width) // 2
+            y = r * cell_h + (cell_h - im.height) // 2
+            canvas.paste(im, (x, y))
+        canvas.save(out_path, "PNG")
+        print(f"Saved contact sheet: {out_path.relative_to(PROJECT_ROOT)}")
+        return
 
     cmd = ["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", filter_str, "-map", "[out]", str(out_path)]
     subprocess.run(cmd, check=True)

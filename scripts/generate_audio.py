@@ -53,8 +53,8 @@ async def synth_scene(scene: dict, out_path: Path, voice: str, default_rate: str
         return [], "reused"
 
     last_err = None
-    for attempt in range(1, 7):
-        rate = default_rate if attempt <= 2 else "+0%"
+    for attempt in range(1, 13):
+        rate = default_rate
         audio_buf = bytearray()
         sentence_events: list[dict] = []
         try:
@@ -82,14 +82,14 @@ async def synth_scene(scene: dict, out_path: Path, voice: str, default_rate: str
             raise RuntimeError(f"Audio buffer too small: {len(audio_buf)} bytes")
         except Exception as err:
             last_err = err
-            if attempt < 6:
-                wait_s = 1 + 2 * attempt
+            if attempt < 12:
+                wait_s = min(15, 3 + 2 * attempt)
                 print(
                     f"  attempt {attempt} failed (rate={rate}, {type(err).__name__}), retrying in {wait_s}s ...",
                     flush=True,
                 )
                 await asyncio.sleep(wait_s)
-    raise RuntimeError(f"Failed to synthesize {scene['id']} after 6 attempts: {last_err}")
+    raise RuntimeError(f"Failed to synthesize {scene['id']} after 12 attempts: {last_err}")
 
 
 async def run(slug: str) -> None:
@@ -180,7 +180,7 @@ async def run(slug: str) -> None:
         )
         cursor_frame = start_frame + dur_frames - transition_frames
         if idx < len(scenes) - 1 and used_rate != "reused":
-            await asyncio.sleep(3.0)
+            await asyncio.sleep(5.0)
 
     total_frames = sum(s["durationInFrames"] for s in scene_records) - (
         len(scene_records) - 1
